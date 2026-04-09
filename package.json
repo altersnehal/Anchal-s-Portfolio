@@ -1,0 +1,8 @@
+{
+  "name": "aanchal-sri-portfolio",
+  "version": "1.0.0",
+  "description": "Portfoilo site",
+  "scripts": {
+    "dev": "npx -y serve -p 3000"
+  }
+}

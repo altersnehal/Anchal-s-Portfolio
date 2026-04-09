@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aanchal Sri — Brand & Product Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --citrus: #E8FF47;
+    --citrus-dim: #d4eb3a;
+    --ink: #0f0f0d;
+    --paper: #F9F8F4;
+    --muted: #7a7a72;
+    --border: #e2e0d8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(249,248,244,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    padding: 0 40px 80px;
+    padding-top: 120px;
+    position: relative;
+    gap: 20px;
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @keyframes subtleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-image {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sticker-wrapper {
+    position: relative;
+    cursor: grab;
+    z-index: 10;
+  }
+  .sticker-wrapper:active {
+    cursor: grabbing;
+  }
+  .sticker {
+    max-width: 100%;
+    height: 85vh;
+    object-fit: contain;
+    animation: subtleFloat 5s ease-in-out infinite;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.12));
+  }
+  
+  .floating-icon {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    animation: subtleFloat 6s ease-in-out infinite;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .floating-icon svg { width: 24px; height: 24px; }
+  .icon-1 { top: 12%; right: 10%; background: var(--citrus); color: var(--ink); animation-delay: 0s; }
+  .icon-2 { bottom: 12%; left: 8%; background: var(--ink); color: var(--citrus); animation-delay: 1.5s; }
+  .icon-3 { top: 22%; left: 8%; background: #fff; color: var(--ink); border: 1px solid var(--border); animation-delay: 0.8s; }
+  .icon-4 { bottom: 25%; right: 4%; background: #fff; color: var(--ink); border: 1px solid var(--border); animation-delay: 2.2s; }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(40px, 7vw, 90px);
+    line-height: 0.92;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+  .hero-name .italic { font-style: italic; font-weight: 400; }
+  .hero-name .highlight {
+    display: inline-block;
+    background: var(--citrus);
+    padding: 0 8px;
+    margin-left: -4px;
+  }
+  .hero-row {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 24px;
+    gap: 24px;
+  }
+  .hero-tagline {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.5;
+  }
+  .hero-tagline strong { color: var(--ink); font-weight: 500; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--citrus);
+    padding: 14px 28px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .hero-cta:hover { background: #222; transform: translateY(-1px); }
+  .hero-cta .arrow { font-size: 16px; }
+
+  .hero-scroll {
+    position: absolute;
+    right: 40px; bottom: 40px;
+    writing-mode: vertical-rl;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-scroll::before {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: var(--muted);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%,100% { opacity: 0.3; } 50% { opacity: 1; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 40px; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 0.5px;
+    background: var(--muted);
+  }
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  .section-heading .italic { font-style: italic; font-weight: 400; }
+
+  hr.divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0 40px;
+  }
+
+  /* ── IMPACT/WORKS ── */
+  #impact { background: var(--paper); }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .work-card {
+    position: relative;
+    background: #fff;
+    padding: 40px;
+    cursor: pointer;
+    border: 0.5px solid var(--border);
+    transition: background 0.2s;
+    overflow: hidden;
+  }
+  .work-card:hover { background: #fafafa; }
+  .work-card:hover .work-arrow { transform: translate(4px, -4px); }
+
+  .work-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .work-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--citrus);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .work-tag.ghost {
+    background: transparent;
+    border: 0.5px solid var(--border);
+    color: var(--muted);
+  }
+
+  .work-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .work-title .italic { font-style: italic; font-weight: 400; }
+  .work-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .work-meta span {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .work-meta span strong { 
+    color: var(--ink); 
+    display: inline-block; 
+    font-size: 22px; 
+    font-family: var(--sans); 
+    font-weight: 700; 
+    text-transform: none;
+    letter-spacing: -0.02em;
+    background: var(--citrus);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .work-arrow {
+    position: absolute;
+    top: 32px; right: 32px;
+    font-size: 20px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  .work-visual {
+    aspect-ratio: 4/3;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+  }
+  .vis-a { background: #0f0f0d; }
+  .vis-b { background: #e8f0e0; }
+  .vis-c { background: #fce8d5; }
+  .vis-d { background: #e8e0f0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ink); color: var(--paper); }
+  #about .section-label { color: #666; }
+  #about .section-label::after { background: #444; }
+  #about .section-heading { color: var(--paper); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #c8c6be;
+  }
+  .about-body p + p { margin-top: 24px; }
+  .about-body strong { color: var(--paper); font-weight: 500; }
+
+  .about-sidebar {}
+  .belief {
+    padding: 28px 0;
+    border-bottom: 0.5px solid #2a2a26;
+  }
+  .belief:first-child { padding-top: 0; border-top: 0.5px solid #2a2a26; }
+  .belief-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .belief-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: #c8c6be;
+    line-height: 1.4;
+  }
+  .belief-text strong { color: var(--citrus); font-style: normal; font-family: var(--sans); font-size: 14px; font-weight: 500; }
+
+  /* ── EXPERTISE ── */
+  #expertise { background: var(--paper); }
+  .thoughts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .thought-card {
+    padding: 40px 32px;
+    border: 0.5px solid var(--border);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .thought-card:hover { background: #fff; }
+  .thought-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .thought-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .thought-title .italic { font-style: italic; font-weight: 400; }
+  .thought-preview {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .thought-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 1px;
+  }
+  .thought-featured {
+    grid-column: span 2;
+    background: #fff;
+  }
+  .thought-featured .thought-title { font-size: 30px; }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience { background: var(--paper); }
+
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1px 1fr;
+    gap: 0 40px;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .timeline-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+    text-align: right;
+  }
+
+  .timeline-line-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: background 0.2s;
+  }
+  .timeline-item:hover .timeline-dot { background: var(--citrus); border-color: var(--citrus-dim); }
+  .timeline-item.active .timeline-dot { background: var(--citrus); border-color: var(--citrus-dim); }
+  .timeline-connector {
+    flex: 1;
+    width: 1px;
+    background: var(--border);
+    min-height: 60px;
+  }
+  .timeline-item:last-child .timeline-connector { display: none; }
+
+  .timeline-content {
+    padding-bottom: 56px;
+  }
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .timeline-company::after {
+    content: '';
+    height: 0.5px;
+    width: 24px;
+    background: var(--border);
+  }
+  .timeline-duration {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    max-width: 540px;
+  }
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .timeline-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-left {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .footer-left .italic { font-style: italic; font-weight: 400; }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--citrus); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-name { animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-row { animation: fadeUp 0.7s ease 0.35s both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero, section { padding-left: 20px; padding-right: 20px; }
+    .hero { 
+      grid-template-columns: 1fr; 
+      padding-top: 100px;
+      padding-bottom: 60px; 
+      min-height: auto;
+    }
+    .hero-image { max-height: 400px; margin-top: 40px; }
+    .floating-icon { width: 44px; height: 44px; }
+    .floating-icon svg { width: 20px; height: 20px; }
+    .icon-1 { top: 5%; right: 5%; }
+    .icon-2 { bottom: 5%; left: 5%; }
+    .icon-3 { top: 15%; left: 5%; }
+    .icon-4 { bottom: 15%; right: 2%; }
+    .works-grid, .about-grid, .thoughts-grid { grid-template-columns: 1fr; }
+    .work-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+    .thought-featured { grid-column: auto; }
+    .timeline-item { grid-template-columns: 80px 1px 1fr; gap: 0 20px; }
+    footer { flex-direction: column; gap: 24px; }
+    .footer-links { flex-direction: column; gap: 16px; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">ANCHAL SRIVASTAVA</a>
+  <ul class="nav-links">
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="mailto:aanchal94129@gmail.com" style="color: var(--ink); font-weight: 500;">Let's talk →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Brand, SEO & Product Marketing Professional</p>
+    <h1 class="hero-name">
+      Turning <span class="italic">Ideas</span><br>
+      into <span class="highlight">Impact.</span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-tagline">
+        I don’t just market products — I build <strong>stories that people believe in</strong> and <strong>systems that businesses grow on.</strong>
+      </p>
+      <a href="#impact" class="hero-cta" style="width: fit-content;">
+        See my impact <span class="arrow">↓</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-image" id="dragZone">
+    <!-- Floating Icons -->
+    <div class="floating-icon icon-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+    </div>
+    <div class="floating-icon icon-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+    </div>
+    <div class="floating-icon icon-3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+    </div>
+    <div class="floating-icon icon-4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+    </div>
+
+    <div class="sticker-wrapper" id="stickerWrapper">
+      <img src="anchal_sticker.png" class="sticker" alt="Anchal Srivastava Sticker" draggable="false" />
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<hr class="divider">
+
+<!-- IMPACT & ACHIEVEMENTS -->
+<section id="impact">
+  <p class="section-label">Impact & Achievements</p>
+
+  <div class="works-grid">
+    <!-- Featured -->
+    <div class="work-card featured">
+      <div>
+        <span class="work-tag">Growth Engine</span>
+        <h3 class="work-title">Scaling Revenue at <span class="italic">BHIVE Workspace</span></h3>
+        <p class="work-desc">Built an SEO and content-led lead generation engine. Executed GTM for product, app & property launches. Led complete website revamp reducing bounce rate and improving site speed & performance.</p>
+        <div class="work-meta">
+          <span><strong>₹30K → ₹20L/mo</strong>Revenue Growth</span>
+          <span><strong>20-25%</strong>Retention Boost</span>
+          <span><strong>1,300+</strong>Monthly Sign-ups</span>
+        </div>
+      </div>
+      <div class="work-visual vis-a" style="position: relative; overflow: hidden;">
+        <!-- Faded Typography Background -->
+        <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <text x="-20" y="80" font-family="'Playfair Display', serif" font-size="80" font-weight="700" fill="#E8FF47" opacity="0.04">IMPACT</text>
+          <text x="40" y="180" font-family="'Playfair Display', serif" font-size="80" font-weight="700" fill="#E8FF47" opacity="0.07">BHIVE</text>
+          <text x="-10" y="280" font-family="'Playfair Display', serif" font-size="80" font-weight="700" fill="#E8FF47" opacity="0.03">SCALE</text>
+        </svg>
+
+        <!-- Foreground Content -->
+        <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+          <img src="bhive-logo.png" alt="BHIVE Workspace" style="max-width: 65%; height: auto; object-fit: contain; mix-blend-mode: screen; margin-bottom: 32px;" />
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 40px; height: 1.5px; background: var(--citrus); margin-bottom: 12px;"></div>
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--paper); letter-spacing: 0.3em; margin-left: 0.3em;">GROWTH MARKETING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="work-card">
+      <span class="work-arrow">↗</span>
+      <span class="work-tag ghost">Performance & Scale</span>
+      <h3 class="work-title">Scaling Traffic at <span class="italic">redBus (redRail)</span></h3>
+      <p class="work-desc">Contributed to scaling product to over 1M+ traffic through dedicated marketing, SEO and content strategies, optimizing visibility in a competitive landscape.</p>
+      <div class="work-meta">
+        <span><strong>1M+</strong>Traffic Scaled</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="work-card">
+      <span class="work-arrow">↗</span>
+      <span class="work-tag ghost">Campaign Strategy</span>
+      <h3 class="work-title">Sales Boost at <span class="italic">Townscript & BMS</span></h3>
+      <p class="work-desc">Drove performance campaigns achieving significant sales increase and launched content initiatives that tangibly boosted traffic and engagement metrics.</p>
+      <div class="work-meta">
+        <span><strong>+35%</strong>Sales Increase</span>
+        <span><strong>1.5x</strong>Traffic Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me & What Drives Me</p>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-heading">I solve problems that sit between <span class="italic">business goals</span> & human behavior.</h2>
+      <div class="about-body">
+        <p>I’m a <strong>Brand, SEO & Product Marketing professional</strong> who thrives at the intersection of strategy, creativity, and performance. Over time, I’ve worked across <strong>real estate, travel, Ed-tech, and event ecosystems</strong> — each experience shaping my ability to think both creatively and analytically.</p>
+        <p>My leadership style is simple — <strong>give clarity, enable ownership, and focus on outcomes.</strong> I’ve mentored teams on content strategy, SEO, and campaign execution, leading cross-functional collaboration across marketing, product, design, and sales teams.</p>
+        <p>But beyond metrics, what truly drives me is <strong>building things that last</strong> — brands that people remember, products that people come back to, and teams that grow together. When I’m not working, you’ll probably find me <strong>traveling to a new place or writing poetry</strong> — both of which deeply influence how I think, observe, and tell stories.</p>
+      </div>
+    </div>
+    <div class="about-sidebar">
+      <div class="belief">
+        <p class="belief-num">01 / I love marketing because...</p>
+        <p class="belief-text">It’s about understanding <strong style="color: var(--citrus);">people</strong> before selling to them.</p>
+      </div>
+      <div class="belief">
+        <p class="belief-num">02 / Growth isn't just numbers...</p>
+        <p class="belief-text">It’s about building <strong style="color: var(--citrus);">trust</strong> before asking for action, focusing on meaningful engagement, retention, and long-term value.</p>
+      </div>
+      <div class="belief">
+        <p class="belief-num">03 / The best products...</p>
+        <p class="belief-text">Create experiences that feel <strong style="color: var(--citrus);">intuitive</strong>, not forced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERTISE & SKILLS -->
+<section id="expertise">
+  <p class="section-label">Core Expertise</p>
+  <h2 class="section-heading">Translating <span class="italic">strategy</span> into performance</h2>
+  <div class="thoughts-grid">
+    <div class="thought-card thought-featured">
+      <p class="thought-date">Brand & Growth Marketing</p>
+      <h3 class="thought-title"><span class="italic">Storytelling</span> meets execution</h3>
+      <p class="thought-preview">
+        • Go-To-Market Strategy & Execution<br>
+        • Product Positioning & Messaging Frameworks<br>
+        • Content Strategy & Thought Leadership<br>
+        • Lifecycle Marketing & User Engagement<br>
+        • Integrated Campaign Planning
+      </p>
+      <span class="thought-tag">Strategy</span>
+    </div>
+    <div class="thought-card">
+      <p class="thought-date">SEO & Performance</p>
+      <h3 class="thought-title">Data-driven <span class="italic">scale</span></h3>
+      <p class="thought-preview">
+        • On-page, Off-page & Technical SEO<br>
+        • Keyword Strategy & Topic Clustering<br>
+        • Conversion Rate Optimization (CRO)<br>
+        • Technical Audits & Site Performance<br>
+        • Analytics & Reporting
+      </p>
+      <span class="thought-tag">Performance</span>
+    </div>
+    <div class="thought-card">
+      <p class="thought-date">Product Marketing</p>
+      <h3 class="thought-title">Connecting <span class="italic">value</span> to users</h3>
+      <p class="thought-preview">
+        • GTM Strategy for Product & Feature Launches<br>
+        • UX Copywriting & User Journey Optimization<br>
+        • App Store Optimization (ASO)<br>
+        • Market Research & Competitive Analysis
+      </p>
+      <span class="thought-tag">Product</span>
+    </div>
+    <div class="thought-card">
+      <p class="thought-date">The Toolkit</p>
+      <h3 class="thought-title">What I build <span class="italic">with</span></h3>
+      <p class="thought-preview">
+        <strong>Analytics:</strong> GA4, GSC, SEMrush, Ahrefs, BuzzSumo<br>
+        <strong>Ads:</strong> Google Ads, Facebook Ads Manager<br>
+        <strong>Content/CRM:</strong> HubSpot, Mailchimp, SendGrid<br>
+        <strong>Creative:</strong> Canva, CMS Platforms, YouTube Studio
+      </p>
+      <span class="thought-tag">Tools</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-heading">The <span class="italic">trajectory</span></h2>
+
+  <div class="timeline">
+    <div class="timeline-item active">
+      <div class="timeline-year">Aug 2024 — Present</div>
+      <div class="timeline-line-col">
+        <div class="timeline-dot"></div>
+        <div class="timeline-connector"></div>
+      </div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Product Marketing & Growth Lead</h3>
+        <p class="timeline-company">BHIVE Workspace</p>
+        <p class="timeline-desc">Helped build a growth engine scaling revenue from ₹30K → ₹20L/month, improving retention by 20–25%. Led a complete website revamp, managed technical SEO audits, and owned GTM strategies for new product, app, and property rollouts.</p>
+        <div class="timeline-tags">
+          <span class="timeline-tag">GTM Strategy</span>
+          <span class="timeline-tag">Growth Optimization</span>
+          <span class="timeline-tag">SEO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">Feb 2022 — Jan 2024</div>
+      <div class="timeline-line-col">
+        <div class="timeline-dot"></div>
+        <div class="timeline-connector"></div>
+      </div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Marketing & SEO Expert</h3>
+        <p class="timeline-company">redBus (GOIBIBO GROUPS)</p>
+        <p class="timeline-desc">Contributed to scaling redRail to 1M+ traffic through dedicated search marketing, technical SEO, and optimization strategies across the product suite.</p>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Technical SEO</span>
+          <span class="timeline-tag">Traffic Scaling</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">Mar 2021 — Dec 2022</div>
+      <div class="timeline-line-col">
+        <div class="timeline-dot"></div>
+        <div class="timeline-connector"></div>
+      </div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Entrepreneurial Venture</h3>
+        <p class="timeline-company">Self-Employed</p>
+        <p class="timeline-desc">Navigated independent projects and ventures, applying full-stack marketing, strategy, and business development skills.</p>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Entrepreneurship</span>
+          <span class="timeline-tag">Business Dev</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">Oct 2020 — Jan 2022</div>
+      <div class="timeline-line-col">
+        <div class="timeline-dot"></div>
+        <div class="timeline-connector"></div>
+      </div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Sr. Content Marketing Specialist</h3>
+        <p class="timeline-company">GetMyUni</p>
+        <p class="timeline-desc">Developed and scaled content marketing strategies across the Ed-tech landscape, increasing engaged traffic and search visibility.</p>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Content Strategy</span>
+          <span class="timeline-tag">Ed-Tech</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">May 2019 — Feb 2020</div>
+      <div class="timeline-line-col">
+        <div class="timeline-dot"></div>
+        <div class="timeline-connector"></div>
+      </div>
+      <div class="timeline-content">
+        <h3 class="timeline-role">Digital Marketer</h3>
+        <p class="timeline-company">Townscript (A BookMyShow Enterprise)</p>
+        <p class="timeline-desc">Managed integrated performance campaigns that resulted in a 35% increase in sales. Spearheaded content initiatives optimizing traffic & engagement by 1.5x.</p>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Performance Marketing</span>
+          <span class="timeline-tag">Events</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    Let's build something<br><span class="italic">worth talking about.</span>
+    <p style="margin-top: 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.8;">
+      Bengaluru, Karnataka (India)<br>
+      <a href="tel:+919884360648" style="color: inherit; text-decoration: none;">+91 9884360648</a>
+    </p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="mailto:aanchal94129@gmail.com">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/anchal-srivastava-3885b4119/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const zone = document.getElementById("dragZone");
+    const sticker = document.getElementById("stickerWrapper");
+    
+    let isDragging = false;
+    let startX, startY;
+    let currentX = 0, currentY = 0;
+    let initialX = 0, initialY = 0;
+
+    sticker.addEventListener("mousedown", dragStart);
+    document.addEventListener("mouseup", dragEnd);
+    document.addEventListener("mousemove", drag);
+
+    sticker.addEventListener("touchstart", dragStart, {passive: false});
+    document.addEventListener("touchend", dragEnd);
+    document.addEventListener("touchmove", drag, {passive: false});
+
+    function dragStart(e) {
+      if (e.type === "touchstart") {
+        startX = e.touches[0].clientX - currentX;
+        startY = e.touches[0].clientY - currentY;
+      } else {
+        startX = e.clientX - currentX;
+        startY = e.clientY - currentY;
+      }
+      isDragging = true;
+    }
+
+    function dragEnd() {
+      initialX = currentX;
+      initialY = currentY;
+      isDragging = false;
+    }
+
+    function drag(e) {
+      if (isDragging) {
+        e.preventDefault();
+        
+        let mouseX, mouseY;
+        if (e.type === "touchmove") {
+          mouseX = e.touches[0].clientX;
+          mouseY = e.touches[0].clientY;
+        } else {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        }
+
+        const rawX = mouseX - startX;
+        const rawY = mouseY - startY;
+
+        const zoneRect = zone.getBoundingClientRect();
+        const maxLeft = -(zoneRect.width - sticker.offsetWidth) / 2;
+        const maxRight = (zoneRect.width - sticker.offsetWidth) / 2;
+        const maxTop = -(zoneRect.height - sticker.offsetHeight) / 2;
+        const maxBottom = (zoneRect.height - sticker.offsetHeight) / 2;
+
+        currentX = Math.max(maxLeft, Math.min(rawX, maxRight));
+        currentY = Math.max(maxTop, Math.min(rawY, maxBottom));
+
+        setTranslate(currentX, currentY, sticker);
+      }
+    }
+
+    function setTranslate(xPos, yPos, el) {
+      el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+    }
+  });
+</script>
+</body>
+</html>
